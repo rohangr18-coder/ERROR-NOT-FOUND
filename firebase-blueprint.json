@@ -1,0 +1,400 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Registered student player profile and virtual chip balance.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Firebase Auth UID"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_\\-]+$",
+          "description": "Unique human-readable fest player ID"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80,
+          "description": "Player display name"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160,
+          "description": "College email address"
+        },
+        "balance": {
+          "type": "number",
+          "description": "Current virtual chip balance (non-negative)"
+        },
+        "role": {
+          "type": "string",
+          "enum": ["player", "admin"],
+          "description": "User role"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["active", "suspended"],
+          "description": "Account status"
+        },
+        "gamesPlayed": {
+          "type": "integer",
+          "description": "Total rounds played"
+        },
+        "wins": {
+          "type": "integer",
+          "description": "Total rounds won"
+        },
+        "losses": {
+          "type": "integer",
+          "description": "Total rounds lost"
+        },
+        "currentStreak": {
+          "type": "integer",
+          "description": "Current consecutive win streak"
+        },
+        "bestStreak": {
+          "type": "integer",
+          "description": "Best winning streak achieved"
+        },
+        "lastTransactionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$",
+          "description": "Reference to the most recent transaction document"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Account creation timestamp"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Last update timestamp"
+        }
+      },
+      "required": [
+        "uid",
+        "playerId",
+        "fullName",
+        "email",
+        "balance",
+        "role",
+        "status",
+        "gamesPlayed",
+        "wins",
+        "losses",
+        "currentStreak",
+        "bestStreak",
+        "lastTransactionId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "LeaderboardEntry": {
+      "title": "LeaderboardEntry",
+      "description": "Public non-PII projection of player standing for the live leaderboard.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "fullName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "balance": {
+          "type": "number"
+        },
+        "gamesPlayed": {
+          "type": "integer"
+        },
+        "wins": {
+          "type": "integer"
+        },
+        "bestStreak": {
+          "type": "integer"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "uid",
+        "playerId",
+        "fullName",
+        "balance",
+        "gamesPlayed",
+        "wins",
+        "bestStreak",
+        "updatedAt"
+      ]
+    },
+    "CasinoTable": {
+      "title": "CasinoTable",
+      "description": "Live casino table configuration and seat occupancy.",
+      "type": "object",
+      "properties": {
+        "tableId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "tableName": {
+          "type": "string",
+          "minLength": 2,
+          "maxLength": 80
+        },
+        "gameType": {
+          "type": "string",
+          "enum": ["blackjack", "dice-duel", "high-card"]
+        },
+        "maxPlayers": {
+          "type": "integer"
+        },
+        "occupiedPlayers": {
+          "type": "integer"
+        },
+        "seatUids": {
+          "type": "array"
+        },
+        "minBet": {
+          "type": "integer"
+        },
+        "maxBet": {
+          "type": "integer"
+        },
+        "status": {
+          "type": "string",
+          "enum": ["OPEN", "FULL", "CLOSED"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "tableId",
+        "tableName",
+        "gameType",
+        "maxPlayers",
+        "occupiedPlayers",
+        "seatUids",
+        "minBet",
+        "maxBet",
+        "status",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "GameRecord": {
+      "title": "GameRecord",
+      "description": "Immutable record of a completed casino game round.",
+      "type": "object",
+      "properties": {
+        "gameId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "tableId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "gameType": {
+          "type": "string",
+          "enum": ["blackjack", "dice-duel", "high-card"]
+        },
+        "betAmount": {
+          "type": "integer"
+        },
+        "result": {
+          "type": "string",
+          "enum": ["WIN", "LOSS", "DRAW"]
+        },
+        "chipsWon": {
+          "type": "integer"
+        },
+        "chipsLost": {
+          "type": "integer"
+        },
+        "summary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "gameId",
+        "uid",
+        "playerId",
+        "tableId",
+        "gameType",
+        "betAmount",
+        "result",
+        "chipsWon",
+        "chipsLost",
+        "summary",
+        "createdAt"
+      ]
+    },
+    "ChipTransaction": {
+      "title": "ChipTransaction",
+      "description": "Immutable ledger entry for every virtual chip balance change.",
+      "type": "object",
+      "properties": {
+        "transactionId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "playerId": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9_\\-]+$"
+        },
+        "type": {
+          "type": "string",
+          "enum": ["SIGNUP_BONUS", "GAME_WIN", "GAME_LOSS", "GAME_DRAW", "ADMIN_RESET"]
+        },
+        "amount": {
+          "type": "integer"
+        },
+        "previousBalance": {
+          "type": "integer"
+        },
+        "newBalance": {
+          "type": "integer"
+        },
+        "description": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "transactionId",
+        "uid",
+        "playerId",
+        "type",
+        "amount",
+        "previousBalance",
+        "newBalance",
+        "description",
+        "createdAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Authorized festival administrator entry.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_\\-]+$"
+        },
+        "email": {
+          "type": "string",
+          "format": "email",
+          "minLength": 5,
+          "maxLength": 160
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "Private player profiles containing PII and virtual chip balance."
+    },
+    "/leaderboard/{userId}": {
+      "schema": { "$ref": "#/entities/LeaderboardEntry" },
+      "description": "Public non-PII leaderboard rankings updated atomically with user balances."
+    },
+    "/tables/{tableId}": {
+      "schema": { "$ref": "#/entities/CasinoTable" },
+      "description": "Live casino tables with seat capacity and min/max bet limits."
+    },
+    "/games/{gameId}": {
+      "schema": { "$ref": "#/entities/GameRecord" },
+      "description": "Completed game round outcomes."
+    },
+    "/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/ChipTransaction" },
+      "description": "Virtual chip balance transaction ledger."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminRecord" },
+      "description": "Authorized administrator registry."
+    }
+  }
+}

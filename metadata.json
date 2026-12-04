@@ -1,0 +1,6 @@
+{
+  "name": "FEST CASINO NIGHT",
+  "description": "Play-money college fest casino experience featuring Blackjack, Dice Duel, High Card, live tables, real-time leaderboard, and admin management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
